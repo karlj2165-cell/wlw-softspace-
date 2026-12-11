@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>wlw(softspace)</title>
+<meta name="claude:search" content="wlwsoftspace is a social network app with a news feed, stories, reels, marketplace, find friends and a personal timeline profile. Dark, Facebook-style layout. Posts, listings and friends are saved in the browser.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e0245e"><link rel="icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:linear-gradient(135deg,#9b0f2a,#e0245e 55%,#ff7eb3);--card:rgba(45,8,22,.9);--hover:rgba(255,255,255,.14);--tx:#fff0f5;--mu:#ffc2d6;--ac:#ff4d8d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:linear-gradient(135deg,#ffb3c6,#ff6b8e 55%,#ff9ec0);--card:rgba(255,255,255,.93);--hover:rgba(224,36,94,.12);--tx:#3a0a1a;--mu:#9a3552;--ac:#e0245e}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--tx);font:15px system-ui,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);display:flex;align-items:center;gap:8px;padding:6px 12px;box-shadow:0 1px 3px #0005}
+.av[style*="7c5cff"]{background:var(--ac)!important}.logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff2d55,#ff8fb8);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand{font-weight:700;font-size:17px}
+nav{flex:1;display:flex;justify-content:center;gap:4px}
+nav button{background:none;border:0;color:var(--mu);font-size:21px;padding:8px 22px;border-bottom:3px solid transparent;cursor:pointer;border-radius:8px}
+nav button.on{color:var(--ac);border-color:var(--ac)}nav button:hover{background:var(--hover)}
+.wrap{max-width:1100px;margin:14px auto;padding:0 12px;display:grid;grid-template-columns:230px 1fr 260px;gap:16px}
+.side{position:sticky;top:64px;align-self:start}
+.side a{display:block;padding:9px 10px;border-radius:8px;cursor:pointer}.side a:hover{background:var(--hover)}
+.card{background:var(--card);border-radius:10px;padding:12px;margin-bottom:12px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none}
+.row{display:flex;gap:10px;align-items:center}
+input,textarea{width:100%;background:var(--hover);color:var(--tx);border:0;border-radius:20px;padding:10px 14px;font:inherit}
+textarea{border-radius:10px;resize:vertical}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.g{background:var(--hover);color:var(--tx)}
+.stories{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.st{flex:none;width:100px;height:160px;border-radius:10px;display:flex;align-items:flex-end;padding:8px;font-size:12px;font-weight:600;color:#fff;font-size:13px}
+.act{display:flex;border-top:1px solid var(--hover);margin-top:8px;padding-top:4px}
+.act button{flex:1;background:none;border:0;color:var(--mu);padding:8px;border-radius:6px;cursor:pointer;font:inherit}.act button:hover{background:var(--hover)}.act .liked{color:var(--ac)}
+.reels{height:calc(100vh - 90px);overflow-y:auto;scroll-snap-type:y mandatory;display:flex;flex-direction:column;align-items:center;gap:12px}
+.reel{scroll-snap-align:start;flex:none;width:min(340px,100%);height:100%;border-radius:14px;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;font-size:15px}
+.reel .big{position:absolute;top:35%;left:0;right:0;text-align:center;font-size:80px}
+.reel .rb{position:absolute;right:10px;bottom:90px;display:flex;flex-direction:column;gap:14px;font-size:22px;text-align:center}
+.reel .rb span{cursor:pointer;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.item .im{height:140px;border-radius:8px;display:grid;place-items:center;font-size:56px}
+.cover{height:200px;border-radius:10px 10px 0 0;background:linear-gradient(120deg,#c1121f,#ff4d8d,#ffb3c6)}
+.pav{width:120px;height:120px;font-size:60px;border:4px solid var(--card);margin-top:-60px}
+.mu{color:var(--mu);font-size:13px}.pp{display:flex;gap:10px;align-items:center;padding:6px 0}
+.two{display:grid;grid-template-columns:290px 1fr;gap:12px;align-items:start}@media(max-width:850px){.two{grid-template-columns:1fr}}.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}.ph img{width:100%;height:120px;object-fit:cover;border-radius:8px}#cw{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;font-size:14px}#cwb{width:56px;height:56px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px #0006;position:relative;float:right}#cwn:not(:empty){position:absolute;top:-4px;right:-4px;background:#fff;color:#c1121f;border-radius:10px;font:700 11px/18px system-ui;min-width:18px;font-style:normal}#cwp{position:absolute;right:0;bottom:68px;width:min(340px,calc(100vw - 32px));max-height:70vh;display:flex;flex-direction:column;background:var(--card);border-radius:12px;box-shadow:0 6px 24px #0007;overflow:hidden}#cwp[hidden]{display:none}.cwh{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--ac);color:#fff}.cwh small{flex:1;opacity:.9}.cwh span{cursor:pointer}#cwl{flex:1;overflow-y:auto;padding:10px;min-height:120px}.cwm{background:var(--hover);border-radius:10px;padding:7px 10px;margin-bottom:6px;word-wrap:break-word}.cwm b{display:block;font-size:12px;color:var(--ac)}#cwf{padding:8px;border-top:1px solid var(--hover)}#cwf input,#cwf textarea{margin-bottom:6px;border-radius:8px}footer{text-align:center;color:var(--mu);padding:20px;font-size:13px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}.side{display:none}nav button{padding:8px 12px}.brand{font-size:13px;line-height:1.15}}
+</style></head><body>
+<header><div class="logo">w</div><span class="brand">wlw(softspace)<small style="display:block;font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--ac)">DEV: AC N. / ALI A.</small></span><nav id="nav"></nav><div class="av" id="me" style="width:36px;height:36px;font-size:18px;cursor:pointer;background:#7c5cff"></div></header>
+<div class="wrap"><aside class="side" id="left"></aside><main id="view"></main><aside class="side" id="right"></aside></div>
+<footer><b>DEV: AC N. / ALI A.</b><br>wlw(softspace)</footer>
+<script>
+const G=["linear-gradient(160deg,#7c5cff,#2d1b69)","linear-gradient(160deg,#ff5c9d,#6b1b3d)","linear-gradient(160deg,#2dc9a5,#0b4a3e)","linear-gradient(160deg,#ffb35c,#7a3b0b)","linear-gradient(160deg,#4aa8ff,#12335c)"];
+const PEOPLE=[["Maria Santos","🌸"],["Juan Dela Cruz","🏝️"],["Ana Reyes","🎨"],["Carlo Lim","🎮"],["Bea Garcia","📚"],["Migo Tan","🏀"]];
+const REELS=[["Sunset sa Pandan 🌅","🌅"],["Coding all night 💻","💻"],["Street food tour 🍢","🍢"],["Beach day vibes 🏖️","🏖️"],["Cat being silly 🐱","🐱"]];
+const D={name:"Your Name",bio:"Welcome sa wlwsoftspace!",posts:[],friends:[],likes:{},items:[
+{t:"Used Phone",p:"₱4,500",e:"📱"},{t:"Study Table",p:"₱1,200",e:"🪑"},{t:"Bike",p:"₱3,800",e:"🚲"},{t:"Headphones",p:"₱650",e:"🎧"},{t:"Sneakers",p:"₱2,000",e:"👟"}]};
+try{Object.assign(D,JSON.parse(localStorage.getItem("wlw")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("wlw",JSON.stringify(D))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+let tab="home";
+const TABS=[["home","🏠"],["reels","🎬"],["friends","👥"],["market","🛍️"],["me","👤"]];
+function nav(){$("nav").innerHTML=TABS.map(([k,i])=>`<button class="${tab==k?"on":""}" onclick="go('${k}')" title="${k}">${i}</button>`).join("");
+$("me").textContent=D.name[0].toUpperCase();$("me").onclick=()=>go("me");
+$("left").innerHTML=`<a onclick="go('me')"><b>${esc(D.name)}</b></a>`+[["friends","👥 Find friends"],["reels","🎬 Reels"],["market","🛍️ Marketplace"],["me","🕑 My timeline"]].map(([k,t])=>`<a onclick="go('${k}')">${t}</a>`).join("");
+$("right").innerHTML=`<div class="card"><b>People you may know</b>${PEOPLE.slice(0,3).map(p=>`<div class="pp"><div class="av" style="background:var(--hover)">${p[1]}</div><span>${p[0]}</span></div>`).join("")}<button class="btn g" onclick="go('friends')">See all</button></div>`}
+function go(t){tab=t;nav();render();scrollTo(0,0)}
+function postHTML(p,i){const n=D.likes[p.id]||0;return `<div class="card"><div class="row"><div class="av" style="background:#7c5cff">${esc(D.name[0].toUpperCase())}</div><div><b>${esc(D.name)}</b><div class="mu">${new Date(p.id).toLocaleString()}</div></div></div><p>${esc(p.t)}</p>${p.img?`<img src="${p.img}" style="width:100%;border-radius:8px">`:""}<div class="act"><button class="${n?"liked":""}" onclick="like(${p.id})">👍 Like${n?" · 1":""}</button><button onclick="openPost(${p.id},'c')">💬 Comment</button><button onclick="del(${p.id})">🗑️ Delete</button></div></div>`}
+function alert2(){}
+function like(id){D.likes[id]=D.likes[id]?0:1;save();render()}
+function del(id){D.posts=D.posts.filter(p=>p.id!=id);save();render()}
+function post(){const t=$("pt").value.trim();if(!t&&!pend)return;D.posts.unshift({id:Date.now(),t,img:pend});pend=null;save();render()}
+function composer(){return `<div class="card"><textarea id="pt" rows="2" placeholder="What's on your mind, ${esc(D.name)}?"></textarea><div style="text-align:right;margin-top:8px"><label class="btn g">🖼️ Photo<input type="file" accept="image/*" hidden onchange="pick(this,1)"></label> <button class="btn" onclick="post()">Post</button></div></div>`}
+function render(){const v=$("view");
+if(tab=="home"){v.innerHTML=composer()+`<div class="stories">${PEOPLE.map((p,i)=>`<div class="st" style="background:${G[i%5]}">${p[1]} ${p[0].split(" ")[0]}</div>`).join("")}</div>`+(D.posts.length?D.posts.map(postHTML).join(""):`<div class="card mu">Wala pang posts. Mag-post ka na!</div>`)}
+else if(tab=="reels"){v.innerHTML=`<div class="reels">${REELS.map((r,i)=>`<div class="reel" style="background:${G[i]}"><div class="big">${r[1]}</div><div class="rb"><div>❤️<br><span onclick="this.previousSibling.textContent='💖'">Like</span></div><div>💬<br><span>Chat</span></div><div>↗️<br><span>Share</span></div></div><b>@${PEOPLE[i][0].split(" ")[0].toLowerCase()}</b>${r[0]}</div>`).join("")}</div>`}
+else if(tab=="friends"){v.innerHTML=`<div class="card"><h3 style="margin:0 0 8px">Find friends</h3><input id="fs" placeholder="Search people" oninput="fl()"><div id="fl"></div></div>`;fl()}
+else if(tab=="me"){profile()}
+else if(tab=="market"){v.innerHTML=`<div class="card"><h3 style="margin:0 0 8px">Marketplace</h3><div class="row"><input id="it" placeholder="Item name"><input id="ip" placeholder="Price" style="max-width:110px"><button class="btn" onclick="sell()">Sell</button></div></div><div class="grid">${D.items.map(i=>`<div class="card item"><div class="im" style="background:var(--hover)">${i.e}</div><b>${esc(i.p)}</b><div>${esc(i.t)}</div><button class="btn g" style="margin-top:6px;width:100%">Message seller</button></div>`).join("")}</div>`}
+else{v.innerHTML=`<div class="card" style="padding:0"><div class="cover"></div><div style="padding:0 16px 16px"><div class="av pav" style="background:#7c5cff">${esc(D.name[0].toUpperCase())}</div><h2 style="margin:6px 0 0">${esc(D.name)}</h2><div class="mu">${D.friends.length} friends · ${D.posts.length} posts</div><p>${esc(D.bio)}</p><button class="btn g" onclick="edit()">✏️ Edit profile</button></div></div>`+composer()+D.posts.map(postHTML).join("")}}
+function fl(){const q=($("fs").value||"").toLowerCase();$("fl").innerHTML=PEOPLE.filter(p=>p[0].toLowerCase().includes(q)).map(p=>{const f=D.friends.includes(p[0]);return `<div class="pp"><div class="av" style="background:var(--hover)">${p[1]}</div><b style="flex:1">${p[0]}</b><button class="btn ${f?"g":""}" onclick="addf('${p[0]}')">${f?"Friends ✓":"Add friend"}</button></div>`}).join("")}
+function addf(n){const i=D.friends.indexOf(n);i<0?D.friends.push(n):D.friends.splice(i,1);save();fl()}
+function sell(){const t=$("it").value.trim(),p=$("ip").value.trim();if(!t)return;D.items.unshift({t,p:p||"Free",e:"📦"});save();render()}
+function edit(){$("view").innerHTML=`<div class="card"><h3 style="margin:0 0 8px">Edit profile</h3><input id="en" value="${esc(D.name)}" placeholder="Name"><br><br><input id="eb" value="${esc(D.bio)}" placeholder="Bio"><div style="text-align:right;margin-top:8px"><button class="btn g" onclick="render()">Cancel</button> <button class="btn" onclick="sv()">Save</button></div></div>`}
+function sv(){const n=$("en").value.trim();if(n)D.name=n;D.bio=$("eb").value;save();nav();render()}
+let pt="posts",pend=null,gv=false;
+function pick(inp,m){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.7);if(m){pend=u;inp.parentNode.firstChild.textContent="✅ Attached "}else{D.photos.unshift(u);save();render()}};im.src=r.result};r.readAsDataURL(f)}
+function sv2(){const n=$("en").value.trim();if(n)D.name=n;D.bio=$("eb").value;D.intro={school:$("i1").value,work:$("i2").value,from:$("i3").value,rel:$("i4").value};save();nav();pt="posts";render()}
+function addReel(){const t=$("rc").value.trim();if(!t)return;D.myreels.unshift({t,g:Math.floor(Math.random()*5)});save();render()}
+function addChk(){const t=$("ck").value.trim();if(!t)return;D.checks.unshift({t,id:Date.now()});save();render()}
+function profile(){D.intro=D.intro||{};D.photos=D.photos||[];D.myreels=D.myreels||[];D.checks=D.checks||[];
+const I=D.intro,T=["posts","about","friends","photos","reels","checks"],L={posts:"Posts",about:"About",friends:"Friends",photos:"Photos",reels:"Reels",checks:"Check-ins"};
+const imgs=D.photos.concat(D.posts.filter(p=>p.img).map(p=>p.img));
+let h=`<div class="card" style="padding:0"><div class="cover"></div><div style="padding:0 16px 8px"><div class="av pav" style="background:#7c5cff">${esc(D.name[0].toUpperCase())}</div><h2 style="margin:6px 0 0">${esc(D.name)}</h2><div class="mu">${D.friends.length} friends</div></div><div class="row" style="padding:0 8px;border-top:1px solid var(--hover);margin-top:8px;overflow-x:auto">${T.map(k=>`<button class="btn g" style="background:none;border-radius:0;border-bottom:3px solid ${pt==k?"var(--ac)":"transparent"};color:${pt==k?"var(--ac)":"var(--mu)"}" onclick="pt='${k}';render()">${L[k]}</button>`).join("")}</div></div>`;
+if(pt=="posts"){const li=[["🎓",I.school],["💼",I.work],["🏠",I.from&&"From "+I.from],["❤️",I.rel]].filter(x=>x[1]).map(x=>`<div class="pp">${x[0]} ${esc(x[1])}</div>`).join("");
+h+=`<div class="two"><div><div class="card"><h3 style="margin:0 0 8px">Intro</h3><p style="text-align:center">${esc(D.bio)}</p><button class="btn g" style="width:100%" onclick="pt='about';render()">Edit bio</button>${li}<button class="btn g" style="width:100%;margin-top:6px" onclick="pt='about';render()">Edit details</button></div><div class="card"><div class="row"><b style="flex:1">Photos</b><a class="mu" style="cursor:pointer" onclick="pt='photos';render()">See all photos</a></div><div class="ph" style="margin-top:8px">${imgs.slice(0,6).map(s=>`<img src="${s}">`).join("")||'<span class="mu">No photos yet</span>'}</div></div></div><div>${composer()}<div class="card row"><b style="flex:1">Posts</b><button class="btn ${gv?"g":""}" onclick="gv=false;render()">☰ List view</button><button class="btn ${gv?"":"g"}" onclick="gv=true;render()">▦ Grid view</button></div><div style="${gv?"display:grid;grid-template-columns:1fr 1fr;gap:8px":""}">${D.posts.map(postHTML).join("")||'<div class="card mu">No posts yet</div>'}</div></div></div>`}
+else if(pt=="about"){h+=`<div class="card"><h3 style="margin:0 0 10px">About</h3>${[["en","Name",D.name],["eb","Bio",D.bio],["i1","🎓 Studied at",I.school],["i2","💼 Work",I.work],["i3","🏠 From",I.from],["i4","❤️ Relationship",I.rel]].map(x=>`<div class="mu" style="margin:8px 0 3px">${x[1]}</div><input id="${x[0]}" value="${esc(x[2]||"")}">`).join("")}<div style="text-align:right;margin-top:12px"><button class="btn g" onclick="pt='posts';render()">Cancel</button> <button class="btn" onclick="sv2()">Save</button></div></div>`}
+else if(pt=="friends"){h+=`<div class="card"><h3 style="margin:0 0 8px">Friends · ${D.friends.length}</h3>${D.friends.map(n=>`<div class="pp"><div class="av" style="background:var(--hover)">${(PEOPLE.find(p=>p[0]==n)||[0,"🙂"])[1]}</div><b>${esc(n)}</b></div>`).join("")||'<span class="mu">No friends yet. Go to Find friends!</span>'}</div>`}
+else if(pt=="photos"){h+=`<div class="card"><div class="row"><h3 style="margin:0;flex:1">Photos</h3><label class="btn">+ Add photo<input type="file" accept="image/*" hidden onchange="pick(this,0)"></label></div><div class="ph" style="margin-top:10px">${imgs.map(s=>`<img src="${s}">`).join("")||'<span class="mu">No photos yet</span>'}</div></div>`}
+else if(pt=="reels"){h+=`<div class="card"><h3 style="margin:0 0 8px">Your reels</h3><div class="row"><input id="rc" placeholder="Reel caption"><button class="btn" onclick="addReel()">Create</button></div></div><div class="grid">${D.myreels.map(r=>`<div class="reel" style="background:${G[r.g]};height:260px;width:100%"><div class="big" style="font-size:50px">🎬</div>${esc(r.t)}</div>`).join("")||'<div class="card mu">No reels yet</div>'}</div>`}
+else{h+=`<div class="card"><h3 style="margin:0 0 8px">Check-ins</h3><div class="row"><input id="ck" placeholder="Where are you?"><button class="btn" onclick="addChk()">Check in</button></div>${D.checks.map(c=>`<div class="pp">📍 ${esc(c.t)}<span class="mu">· ${new Date(c.id).toLocaleDateString()}</span></div>`).join("")}</div>`}
+$("view").innerHTML=h}
+nav();render();
+</script>
+<div id="cw"><button id="cwb" title="Chat with developer">💬<i id="cwn"></i></button><div id="cwp" hidden><div class="cwh"><b>Chat with Dev</b><small>AC N. / ALI A.</small><span id="cwx">✕</span></div><div id="cwl"></div><div id="cwf"></div></div></div>
+<script>
+(async()=>{
+const P=document.getElementById("cwp"),L=document.getElementById("cwl"),F=document.getElementById("cwf"),N=document.getElementById("cwn");
+const mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const note=t=>{L.replaceChildren(mk("div",t,"mu"))};
+document.getElementById("cwb").onclick=()=>{P.hidden=!P.hidden;if(!P.hidden&&!admin)N.textContent=""};
+document.getElementById("cwx").onclick=()=>{P.hidden=true};
+let db=null,user=null,admin=false;note("Connecting...");
+try{if(window.claude){db=await claude.use("db");user=await claude.use("user")}}catch(e){}
+if(!db){note("Chat with the developers isn't available in this version yet.");return}
+try{admin=!!(user&&await user.canEdit())}catch(e){}
+if(admin){F.replaceChildren(mk("div","Developer inbox","mu"));
+db.collection("inbox").orderBy("ts","desc").limit(100).onSnapshot(s=>{L.replaceChildren();if(!s.docs.length)note("No messages yet.");s.docs.forEach(d=>{const m=d.data(),b=mk("div","","cwm");b.append(mk("b",(m.name||"Someone")+" · "+new Date(m.ts).toLocaleString()));(m.msgs||[]).forEach(q=>b.append(mk("div",q.t)));const ri=mk("input");ri.placeholder="Reply...";ri.style.marginTop="6px";const rb=mk("button","Reply","btn");rb.style.marginTop="4px";rb.onclick=async()=>{const t=ri.value.trim();if(!t)return;try{const r=db.doc("replies/"+d.id),sn=await r.get(),old=sn.exists?(sn.data().msgs||[]):[];old.push({t,ts:Date.now()});await r.set({msgs:old.slice(-50)});ri.value="";rb.textContent="Sent ✓"}catch(e){rb.textContent="Failed"}};b.append(ri,rb);const x=mk("a"," 🗑️");x.style.cursor="pointer";x.onclick=()=>db.doc("inbox/"+d.id).delete().catch(()=>{});b.append(x);L.append(b)});N.textContent=P.hidden&&s.docs.length?s.docs.length:""},()=>note("Could not load inbox."));return}
+note("Hi! Send a message to the developers. 👋");
+const nm=mk("input");nm.placeholder="Your name";try{nm.value=localStorage.getItem("cwn")||""}catch(e){}
+const tx=mk("textarea");tx.rows=2;tx.placeholder="Type a message...";
+const bt=mk("button","Send","btn");bt.style.width="100%";
+bt.onclick=async()=>{const t=tx.value.trim();if(!t)return;bt.disabled=true;
+try{const id=await user.id();const r=db.doc("inbox/"+id);const sn=await r.get();const old=sn.exists?(sn.data().msgs||[]):[];old.push({t,ts:Date.now()});await r.set({name:nm.value.trim()||"Guest",ts:Date.now(),msgs:old.slice(-50)});try{localStorage.setItem("cwn",nm.value)}catch(e){}
+if(L.firstChild&&L.firstChild.classList.contains("mu"))L.replaceChildren();const b=mk("div","","cwm");b.append(mk("b","You · sent ✓"),mk("span",t));L.append(b);tx.value="";L.scrollTop=1e9}
+catch(e){note("Could not send. Open this page signed in to claude.ai.")}bt.disabled=false};
+F.append(nm,tx,bt);
+try{const uid=await user.id(),seen=new Set();db.doc("replies/"+uid).onSnapshot(s=>{if(!s.exists)return;(s.data().msgs||[]).forEach(q=>{if(seen.has(q.ts))return;seen.add(q.ts);if(L.firstChild&&L.firstChild.classList.contains("mu"))L.replaceChildren();const b=mk("div","","cwm"),h=mk("b","Dev reply · "+new Date(q.ts).toLocaleTimeString());b.style.background="var(--ac)";b.style.color="#fff";h.style.color="#fff";b.append(h,mk("span",q.t));L.append(b);L.scrollTop=1e9;if(P.hidden)N.textContent="new"})})}catch(e){}
+})();
+</script>
+<script>
+(()=>{
+D.dm=D.dm||{};D.un=D.un||{};let cur=null,tabU=false;
+if(!D.nt){D.nt=[{e:"🌸",t:"Maria Santos sent you a friend request",req:"Maria Santos"},{e:"🏝️",t:"Juan Dela Cruz liked your post"},{e:"🎨",t:"Ana Reyes commented on your post"},{e:"🎉",t:"Welcome to wlwsoftspace!"}];if(!Object.keys(D.dm).length){D.dm["Maria Santos"]=[{me:0,t:"Uy kumusta?",ts:1}];D.dm["Juan Dela Cruz"]=[{me:0,t:"Pa-follow naman 😄",ts:1}];D.un={"Maria Santos":1,"Juan Dela Cruz":1}}save()}
+D.cm=D.cm||{};D.rx=D.rx||{};
+if(!D.nv){D.nv=1;let sp=D.posts[D.posts.length-1];if(!sp){sp={id:Date.now()-864e5,t:"Hello wlwsoftspace! 👋"};D.posts.push(sp)}
+(D.nt||[]).forEach(x=>{if(/liked/.test(x.t)){x.pid=sp.id;x.k="r";D.rx[sp.id]=[{n:"Juan Dela Cruz",r:"👍"}]}if(/commented/.test(x.t)){x.pid=sp.id;x.k="c";D.cm[sp.id]=[{n:"Ana Reyes",t:"Welcome sa wlwsoftspace! 🎉"}]}});save()}
+const css=document.createElement("style");css.textContent=`#mgb,#ntb{background:var(--hover);border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;color:var(--tx)}#mgp,#ntp{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));right:10px;width:min(360px,calc(100vw - 20px));height:min(480px,70vh);background:var(--card);border-radius:12px;box-shadow:0 6px 24px #0007;z-index:30;display:flex;flex-direction:column;overflow:hidden}#mgp[hidden],#ntp[hidden]{display:none}.mgi{display:flex;gap:10px;align-items:center;padding:8px 12px;cursor:pointer}.mgi:hover{background:var(--hover)}.mgm{max-width:75%;padding:7px 11px;border-radius:16px;margin:3px 0;word-wrap:break-word}.mgm.me{background:var(--ac);color:#fff;margin-left:auto}.mgm.th{background:var(--hover);margin-right:auto}`;document.head.append(css);
+const mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const P=mk("div");P.id="mgp";P.hidden=true;document.body.append(P);
+const B=mk("button","✉️");B.id="mgb";B.title="Messenger";document.getElementById("me").before(B);
+const bd=btn=>{const s=mk("span");s.style.cssText="position:absolute;top:-4px;right:-4px;background:#ff3040;color:#fff;border-radius:10px;font:700 11px/16px system-ui;min-width:16px;padding:0 4px;display:none";btn.style.position="relative";btn.append(s);return s};
+const mb=bd(B);
+const NB=mk("button","🔔");NB.id="ntb";NB.title="Notifications";document.getElementById("me").before(NB);const nb=bd(NB);
+const NP=mk("div");NP.id="ntp";NP.hidden=true;document.body.append(NP);
+function badges(){const u=Object.keys(D.un).filter(k=>D.un[k]).length;mb.textContent=u;mb.style.display=u?"block":"none";const n=D.nt.filter(x=>!x.r).length;nb.textContent=n;nb.style.display=n?"block":"none"}
+function notes(){NP.replaceChildren();const h=mk("b","Notifications");h.style.cssText="font-size:20px;padding:12px";const w=mk("div");w.style.cssText="flex:1;overflow-y:auto";
+D.nt.forEach((x,i)=>{const r=mk("div","","mgi"),a=mk("div",x.e,"av");a.style.background="var(--hover)";const c=mk("div"),t=mk("div",x.t);if(!x.r)t.style.fontWeight="700";c.append(t);
+if(x.req&&!x.done){const g=mk("div");g.style.marginTop="6px";const ok=mk("button","Confirm","btn"),no=mk("button","Delete","btn g");ok.onclick=ev=>{ev.stopPropagation();if(!D.friends.includes(x.req))D.friends.push(x.req);x.done=1;x.r=1;x.t=x.req+" is now your friend";save();notes();badges()};no.onclick=ev=>{ev.stopPropagation();D.nt.splice(i,1);save();notes();badges()};g.append(ok," ",no);c.append(g)}
+r.append(a,c);if(!x.r){const d=mk("span","●");d.style.cssText="color:var(--ac);margin-left:auto";r.append(d)}
+r.onclick=()=>{x.r=1;save();badges();if(x.pid){NP.hidden=true;openPost(x.pid,x.k)}else notes()};w.append(r)});
+if(!D.nt.length)w.append(mk("div","No notifications","mu"));NP.append(h,w)}
+NB.onclick=()=>{NP.hidden=!NP.hidden;P.hidden=true;if(!NP.hidden)notes()};
+B.onclick=()=>{P.hidden=!P.hidden;NP.hidden=true;if(!P.hidden)cur?open(cur[0],cur[1]):list()};
+const rp=["Hi! 😊","Uy, kumusta?","Sige, mamaya ha 👍","Haha oo nga 😂","Salamat!","Okay lang 😄"];
+function list(f){cur=null;P.replaceChildren();
+const h=mk("div");h.style.cssText="padding:12px 12px 6px;display:flex;align-items:center;gap:8px";const t=mk("b","Chats");t.style.cssText="font-size:20px;flex:1";const x=mk("span","✕");x.style.cursor="pointer";x.onclick=()=>{P.hidden=true};h.append(t,x);
+const s=mk("input");s.placeholder="Search Messenger";s.style.cssText="margin:0 12px 6px;width:calc(100% - 24px)";s.value=f||"";s.oninput=()=>{list(s.value);const n=P.querySelector("input");n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+const w=mk("div");w.style.cssText="flex:1;overflow-y:auto";
+[["Dev: AC N. / ALI A.","🧑‍💻",1]].concat(PEOPLE.map(p=>[p[0],p[1],0])).filter(i=>i[0].toLowerCase().includes((f||"").toLowerCase())&&(!tabU||D.un[i[0]])&&!(D.bl&&D.bl[i[0]])).forEach(i=>{const r=mk("div","","mgi"),a=mk("div",i[1],"av");a.style.background="var(--hover)";const c=mk("div"),m=(D.dm[i[0]]||[]).slice(-1)[0];const pv=mk("div",i[2]?"Message the developers":(m?(m.me?"You: ":"")+m.t:"Say hi 👋"),"mu");pv.style.cssText="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:240px";c.append(mk("b",i[0]),pv);r.append(a,c);if(D.un[i[0]]){pv.style.fontWeight="700";const d=mk("span","●");d.style.cssText="color:var(--ac);margin-left:auto";r.append(d)}
+r.onclick=()=>{if(i[2]){P.hidden=true;const cp=document.getElementById("cwp");if(cp&&cp.hidden)document.getElementById("cwb").click()}else open(i[0],i[1])};w.append(r)});
+const tr=mk("div");tr.style.cssText="display:flex;gap:6px;padding:0 12px 6px";[["All",0],["Unread",1]].forEach(([l,u])=>{const t=mk("button",l,"btn"+(tabU==!!u?"":" g"));t.onclick=()=>{tabU=!!u;list(s.value)};tr.append(t)});
+const ft=mk("div","See all in Messenger");ft.style.cssText="text-align:center;padding:10px;color:var(--ac);font-weight:600;border-top:1px solid var(--hover)";
+const bl=Object.keys(D.bl||{}).filter(k=>D.bl[k]);if(bl.length&&!f){const bh=mk("div","Blocked","mu");bh.style.padding="8px 12px";w.append(bh);bl.forEach(k=>{const r=mk("div","","mgi"),nm=mk("span",k);nm.style.flex="1";const u=mk("button","Unblock","btn g");u.onclick=()=>{D.bl[k]=0;save();list()};r.append(nm,u);w.append(r)})}
+P.append(h,s,tr,w,ft);badges()}
+function open(n,e){cur=[n,e];P.replaceChildren();D.un[n]=0;save();badges();
+const h=mk("div");h.style.cssText="padding:8px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hover)";
+const bk=mk("span","←");bk.style.cssText="cursor:pointer;font-size:20px";bk.onclick=()=>list();
+const a=mk("div",e,"av");a.style.background="var(--hover)";const nm=mk("b",n);nm.style.flex="1";const x=mk("span","✕");x.style.cursor="pointer";x.onclick=()=>{P.hidden=true};h.append(bk,a,nm,x);
+const bar=mk("div");bar.style.cssText="display:flex;gap:6px;padding:6px 12px;border-bottom:1px solid var(--hover)";
+[["🚫 Block",()=>blk(n,e)],["🚩 Report",()=>report(n,e)]].forEach(([l,fn])=>{const bt=mk("button",l,"btn g");bt.style.cssText="font-size:12px;padding:4px 10px";bt.onclick=fn;bar.append(bt)});
+const b=mk("div");b.style.cssText="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column";
+const ms=D.dm[n]||[];if(!ms.length)b.append(mk("div","Say hi to "+n.split(" ")[0]+" 👋","mu"));
+ms.forEach(m=>b.append(mk("div",m.t,"mgm "+(m.me?"me":"th"))));
+const f=mk("div");f.style.cssText="display:flex;gap:6px;padding:8px;border-top:1px solid var(--hover)";
+const i=mk("input");i.placeholder="Aa";const sd=mk("button","Send","btn");
+const go=()=>{const t=i.value.trim();if(!t)return;(D.dm[n]=D.dm[n]||[]).push({me:1,t,ts:Date.now()});save();open(n,e);setTimeout(()=>{(D.dm[n]=D.dm[n]||[]).push({me:0,t:rp[Math.floor(Math.random()*rp.length)],ts:Date.now()});save();if(cur&&cur[0]==n&&!P.hidden)open(n,e);else{D.un[n]=1;save()}badges()},1200)};
+sd.onclick=go;i.onkeydown=ev=>{if(ev.key=="Enter")go()};f.append(i,sd);P.append(h,bar,b,f);b.scrollTop=1e9;i.focus()}
+window.openPost=(id,k)=>{tab="post";window.vpid=id;nav();render();scrollTo(0,0);const el=document.getElementById(k=="c"?"cmc":"rxc");if(el){el.style.outline="2px solid var(--ac)";el.scrollIntoView({block:"center"})}};
+window.pcm=()=>{const t=document.getElementById("pc").value.trim();if(!t)return;(D.cm[window.vpid]=D.cm[window.vpid]||[]).push({n:D.name,t});save();openPost(window.vpid,"c")};
+function pview(){const v=document.getElementById("view"),p=D.posts.find(x=>x.id==window.vpid);
+if(!p){v.innerHTML=`<div class="card">This post isn't available anymore.<br><br><button class="btn" onclick="go('home')">Back to home</button></div>`;return}
+const rx=D.rx[p.id]||[],cm=D.cm[p.id]||[];
+v.innerHTML=`<button class="btn g" onclick="go('home')" style="margin-bottom:10px">← Back</button>`+postHTML(p)+`<div class="card" id="rxc"><b>Reactions · ${rx.length}</b>${rx.map(r=>`<div class="pp">${r.r} <b>${esc(r.n)}</b></div>`).join("")||'<div class="mu">No reactions yet</div>'}</div><div class="card" id="cmc"><b>Comments · ${cm.length}</b>${cm.map(c=>`<div class="cwm" style="margin-top:6px"><b>${esc(c.n)}</b>${esc(c.t)}</div>`).join("")}<div class="row" style="margin-top:8px"><input id="pc" placeholder="Write a comment..." onkeydown="if(event.key=='Enter')pcm()"><button class="btn" onclick="pcm()">Send</button></div></div>`}
+const _r=render;render=function(){if(tab=="post"){pview();return}_r()};
+function addN(n,id,w,o){if(!D.posts.find(p=>p.id==id))return;(D[w][id]=D[w][id]||[]).push(o);D.nt.unshift(n);save();badges();if(!NP.hidden)notes()}
+const _p=post;post=function(){const n0=D.posts.length;_p();if(D.posts.length>n0){const id=D.posts[0].id;setTimeout(()=>addN({e:"❤️",t:"Maria Santos reacted ❤️ to your post",pid:id,k:"r"},id,"rx",{n:"Maria Santos",r:"❤️"}),3500);setTimeout(()=>addN({e:"💬",t:"Juan Dela Cruz commented on your post",pid:id,k:"c"},id,"cm",{n:"Juan Dela Cruz",t:"Nice one! 👍"}),8000)}};
+function scr(title,fn){P.replaceChildren();const h=mk("b",title);h.style.cssText="font-size:18px;padding:14px";const w=mk("div");w.style.cssText="padding:0 14px;flex:1;overflow-y:auto";fn(w);P.append(h,w)}
+function blk(n,e){scr("Block "+n+"?",w=>{w.append(mk("p","They won't be able to message you and their chat will be hidden. You can unblock anytime from the chats list.","mu"));const y=mk("button","Block","btn"),c=mk("button","Cancel","btn g");y.onclick=()=>{D.bl=D.bl||{};D.bl[n]=1;save();list()};c.onclick=()=>open(n,e);w.append(y," ",c)})}
+async function sendRep(n,t){try{const db=await claude.use("db"),user=await claude.use("user"),id=await user.id(),r=db.doc("inbox/"+id),sn=await r.get(),old=sn.exists?(sn.data().msgs||[]):[];old.push({t:"🚩 REPORT about "+n+": "+t,ts:Date.now()});await r.set({name:D.name,ts:Date.now(),msgs:old.slice(-50)});return true}catch(e){return false}}
+function report(n,e){scr("Report "+n,w=>{w.append(mk("p","What's the problem? Your report goes to the developers.","mu"));
+const rs=["Spam","Harassment or bullying","Fake account","Inappropriate content","Other"].map(r=>{const l=mk("label");l.style.cssText="display:block;padding:6px 0";const ip=mk("input");ip.type="radio";ip.name="rr";ip.value=r;ip.style.cssText="width:auto;margin-right:8px";l.append(ip,r);w.append(l);return ip});
+const tx=mk("textarea");tx.rows=2;tx.placeholder="Add details (optional)";const st=mk("div","","mu");st.style.margin="6px 0";
+const sb=mk("button","Submit report","btn"),cb=mk("button","Back","btn g");cb.onclick=()=>open(n,e);
+sb.onclick=async()=>{const sel=rs.find(x=>x.checked);if(!sel){st.textContent="Pick a reason first.";return}sb.disabled=true;const ok=await sendRep(n,sel.value+(tx.value.trim()?": "+tx.value.trim():""));D.rp=D.rp||[];D.rp.push({n,r:sel.value,ts:Date.now()});save();st.textContent=ok?"✓ Report sent to the developers. Thank you!":"Report saved, but it could not reach the developers right now."};
+w.append(tx,st,sb," ",cb)})}
+badges();
+})();
+</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
